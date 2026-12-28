@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NileTrust NOC Dashboard | CET261 Project 3</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#0b1120;--panel:#111a2e;--panel2:#16223b;--line:#22314f;--txt:#e5ecf6;--mut:#8ea0bf;
+--ok:#22c55e;--bad:#ef4444;--warn:#f59e0b;--info:#38bdf8;
+--inet:#94a3b8;--edge:#fb923c;--core:#a78bfa;--dmz:#fb7185;--app:#34d399;--db:#facc15;--mgmt:#38bdf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Inter,system-ui,Arial,sans-serif;font-size:14px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:linear-gradient(90deg,#0f172a,#13223f);border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#a78bfa);display:grid;place-items:center;font-weight:800;color:#0b1120;font-size:18px}
+h1{font-size:20px;margin:0;letter-spacing:.3px}
+.sub{color:var(--mut);font-size:12.5px;margin-top:2px}
+.live{display:flex;gap:10px;align-items:center;color:var(--mut);font-size:12.5px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:p 1.8s infinite}
+@keyframes p{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+main{padding:22px 28px;display:grid;gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .v{font-size:26px;font-weight:750;margin-top:6px}
+.kpi .l{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+.kpi .s{color:var(--mut);font-size:12px;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card h2{font-size:15px;margin:0 0 4px}
+.card .hint{color:var(--mut);font-size:12px;margin-bottom:12px}
+.servers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.srv{background:var(--panel2);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:10px 12px}
+.srv .n{font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}
+.srv .ip{color:var(--mut);font-size:12px;margin-top:3px;font-family:Consolas,monospace}
+.srv .z{font-size:11px;color:var(--mut);margin-top:2px}
+.pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.up{background:rgba(34,197,94,.15);color:var(--ok)}
+.down{background:rgba(239,68,68,.15);color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px}
+td.c{text-align:center}
+.al{color:var(--ok);font-weight:700}.bl{color:var(--bad);font-weight:700}
+.ev{color:var(--mut);font-family:Consolas,monospace;font-size:11.5px}
+.bars{display:grid;gap:12px}
+.bar .t{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px}
+.track{height:12px;background:#0d1627;border-radius:8px;overflow:hidden;display:flex}
+.in{background:#38bdf8}.out{background:#a78bfa}
+.legend{display:flex;gap:14px;color:var(--mut);font-size:12px;margin-top:8px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.probe{display:grid;grid-template-columns:repeat(30,1fr);gap:4px;margin-top:8px}
+.cell{height:22px;border-radius:4px}
+.ok{background:var(--ok)}.lost{background:var(--bad)}
+.alerts{display:grid;gap:8px;max-height:none}
+.a{display:grid;grid-template-columns:88px 70px 1fr;gap:10px;align-items:start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.a .tm{font-family:Consolas,monospace;color:var(--mut);font-size:12px}
+.sev{font-size:10.5px;font-weight:800;padding:3px 0;border-radius:6px;text-align:center}
+.CRIT{background:rgba(239,68,68,.18);color:#fca5a5}.WARN{background:rgba(245,158,11,.18);color:#fcd34d}.INFO{background:rgba(56,189,248,.16);color:#7dd3fc}.OK{background:rgba(34,197,94,.16);color:#86efac}
+.a .m b{display:block;font-size:13px}.a .m span{color:var(--mut);font-size:12px}
+footer{color:var(--mut);font-size:11.5px;padding:4px 28px 24px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.big{font-size:34px;font-weight:800}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">NT</div><div><h1>NileTrust Financial &mdash; NOC Monitoring Dashboard</h1>
+ <div class="sub">Cairo Data Center &middot; Multi-Tier DMZ (Web / App / DB) &middot; CET261 Project 3 &middot; Phase 2</div></div></div>
+ <div class="live"><span class="dot"></span>Data source: NMS01 Syslog (10.26.3.10) &middot; NOC-PC probes &middot; R-EDGE counters</div>
+</header>
+<main>
+ <section class="kpis" id="kpis"></section>
+ <section class="grid2">
+  <div class="card"><h2>Server reachability</h2><div class="hint">ICMP poll from NOC-PC (VLAN 40) to every server &middot; evidence E25</div><div class="servers" id="servers"></div></div>
+  <div class="card"><h2>Zone access matrix (tested)</h2><div class="hint">Result of real traffic tests &middot; anything not listed is denied by default</div>
+   <table><thead><tr><th>From</th><th>To</th><th>Service</th><th class="c">Result</th><th>Evidence</th></tr></thead><tbody id="matrix"></tbody></table></div>
+ </section>
+ <section class="grid3">
+  <div class="card"><h2>Interface traffic &mdash; R-EDGE</h2><div class="hint">Bytes since boot (show interfaces) &middot; evidence E24</div><div class="bars" id="bars"></div>
+   <div class="legend"><span><i class="sw" style="background:#38bdf8"></i>Input</span><span><i class="sw" style="background:#a78bfa"></i>Output</span></div></div>
+  <div class="card"><h2>Customer availability during CORE1 failure</h2><div class="hint">60 probes CUSTOMER-1 &rarr; www (203.0.113.10) &middot; evidence E21</div>
+   <div class="big" style="color:var(--ok)">83.3%</div><div class="sub">50 / 60 replies &middot; ~10 s convergence, then self-healed (HSRP + OSPF + RSTP)</div>
+   <div class="probe" id="probe"></div>
+   <div class="legend"><span><i class="sw ok"></i>Reply</span><span><i class="sw lost"></i>Lost during failover</span></div></div>
+  <div class="card"><h2>ACL enforcement (hit counters)</h2><div class="hint">CORE1 show access-lists via SSH &middot; evidence E14, E15</div>
+   <table><tbody id="acl"></tbody></table></div>
+ </section>
+ <section class="grid2">
+  <div class="card"><h2>Alerts &amp; failover timeline</h2><div class="hint">Central Syslog on NMS01 (NTP-synchronised) &middot; evidence E22&ndash;E22</div><div class="alerts" id="alerts"></div></div>
+  <div class="card"><h2>Redundancy test results</h2><div class="hint">Every failure was injected live in Packet Tracer</div>
+   <table><thead><tr><th>Failure injected</th><th>Mechanism</th><th class="c">Service</th><th>Evidence</th></tr></thead><tbody id="red"></tbody></table></div>
+ </section>
+</main>
+<footer>Values are taken from the Packet Tracer lab run (simulation clock) and the evidence screenshots in the project folder. Polling design for production: SNMP RO community on all network devices, Syslog + NTP to NMS01, ICMP/HTTP probes every 60 s, alert when a target misses 3 polls.</footer>
+<script>
+const Z={inet:'#94a3b8',edge:'#fb923c',core:'#a78bfa',dmz:'#fb7185',app:'#34d399',db:'#facc15',mgmt:'#38bdf8'};
+const kpis=[['Servers up','11 / 11','All zones reachable from NOC'],['Security zones','7','Internet, Edge, Core, DMZ, App, DB, Mgmt'],['Failover tests','4 / 4 passed','Link, LACP member, core switch, uplinks'],['Worst outage','~10 s','During full CORE1 failure'],['Blocked attempts','31','ACL deny hits (DMZ/APP/DB)'],['R-EDGE uptime','17m 42s','show version']];
+document.getElementById('kpis').innerHTML=kpis.map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
+const S=[['WEB01','Online Banking','10.26.3.100','dmz'],['WEB02','Customer Portal','10.26.3.101','dmz'],['DNS01','Public DNS','10.26.3.102','dmz'],['APP01','Core Banking','10.26.3.70','app'],['APP02','Payments API','10.26.3.71','app'],['APP03','Auth Service','10.26.3.72','app'],['DB01','Primary DB','10.26.3.116','db'],['DB02','Replica DB','10.26.3.117','db'],['BKP01','Backup','10.26.3.118','db'],['NMS01','Syslog / NTP','10.26.3.10','mgmt'],['TFTP01','Config backup','10.26.3.15','mgmt'],['EXT-WEB','Internet site','198.51.100.80','inet']];
+document.getElementById('servers').innerHTML=S.map(s=>`<div class="srv" style="--c:${Z[s[3]]}"><div class="n">${s[0]}<span class="pill up">UP</span></div><div class="z">${s[1]}</div><div class="ip">${s[2]}</div></div>`).join('');
+const M=[['Internet','WEB01 (NAT .10)','HTTP / ICMP',1,'E09, E10'],['Internet','DNS01 (NAT .12)','DNS',1,'E10'],['Internet','DB01 private','any',0,'E10'],['DMZ','APP tier','HTTP / ICMP',1,'E11'],['DMZ','DB tier','any',0,'E11'],['DMZ','MGMT','any',0,'E11'],['APP tier','DB tier','MySQL / ICMP',1,'E12'],['APP tier','Internet / MGMT','any',0,'E12'],['DB tier','any zone','initiate',0,'E13'],['MGMT','all zones','ICMP / SSH',1,'E16, E25'],['MGMT','Internet','PAT',1,'E17']];
+document.getElementById('matrix').innerHTML=M.map(m=>`<tr><td>${m[0]}</td><td>${m[1]}</td><td>${m[2]}</td><td class="c ${m[3]?'al':'bl'}">${m[3]?'ALLOWED':'BLOCKED'}</td><td class="ev">${m[4]}</td></tr>`).join('');
+const B=[['Gi0/0  Outside (ISP)',10190,9664],['Gi0/1  to CORE1',27124,16482],['Gi0/2  to CORE2',15408,22471]];const mx=Math.max(...B.flatMap(b=>[b[1]+b[2]]));
+document.getElementById('bars').innerHTML=B.map(b=>`<div class="bar"><div class="t"><span>${b[0]}</span><span>${(b[1]/1024).toFixed(1)} KB in &middot; ${(b[2]/1024).toFixed(1)} KB out</span></div><div class="track"><div class="in" style="width:${b[1]/mx*100}%"></div><div class="out" style="width:${b[2]/mx*100}%"></div></div></div>`).join('');
+let p='';for(let i=0;i<60;i++){p+=`<div class="cell ${(i>=19&&i<29)?'lost':'ok'}" title="probe ${i+1}"></div>`}document.getElementById('probe').innerHTML=p;
+const A=[['DMZ-IN  deny DMZ > DB','4'],['DMZ-IN  deny DMZ > internal','4'],['APP-IN  deny (Internet / MGMT)','8'],['DB-IN   deny (DB initiates)','12'],['OUTSIDE-IN deny (Internet)','3'],['APP-IN  permit APP > DB (echo)','8'],['MGMT-IN permit MGMT > any','64'],['HSRP hellos permitted','225']];
+document.getElementById('acl').innerHTML=A.map(a=>`<tr><td style="font-family:Consolas,monospace">${a[0]}</td><td class="c" style="font-weight:700">${a[1]}</td></tr>`).join('');
+const L=[['00:16:25','CRIT','R-EDGE Gi0/1 to CORE1 DOWN','OSPF neighbour 2.2.2.2 lost - traffic rerouted CORE1 > CORE2 > R-EDGE (E17)'],['00:17:41','OK','R-EDGE Gi0/1 restored','OSPF FULL again (00:18:26)'],['00:17:57','WARN','CORE1 Fa0/23 DOWN (LACP member)','Po1 stays UP on Fa0/24 - no packet loss (E18)'],['00:18:11','OK','Fa0/23 rejoined Po1','EtherChannel back to 2 members'],['00:18:50','CRIT','CORE1 failure detected','Po1, Vlan99 and all access uplinks to CORE1 down; reported by SW-DMZ/APP/DB/MGMT and R-EDGE'],['00:18:57','WARN','HSRP failover','CORE2 Standby > Active for VLAN 10, 20, 30, 40 (E19, E20)'],['00:19:00','INFO','CORE1 back online','Links and Port-channel up'],['00:19:11','OK','HSRP preempt','CORE1 Active again, CORE2 Standby'],['00:19:40','OK','OSPF converged','All adjacencies FULL - service fully restored']];
+document.getElementById('alerts').innerHTML=L.map(a=>`<div class="a"><div class="tm">${a[0]}</div><div class="sev ${a[1]}">${a[1]}</div><div class="m"><b>${a[2]}</b><span>${a[3]}</span></div></div>`).join('');
+const R=[['R-EDGE &harr; CORE1 link cut','OSPF reroute via CORE2','UP','E17'],['One LACP member cut','EtherChannel Po1','UP','E18'],['CORE1 switch failure','HSRP + OSPF + RSTP','~10 s','E19, E20, E21'],['Access uplinks to CORE1 lost','RSTP alternate port Gi0/2','UP','E22, E23']];
+document.getElementById('red').innerHTML=R.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="c al">${r[2]}</td><td class="ev">${r[3]}</td></tr>`).join('');
+</script>
+</body>
+</html>
