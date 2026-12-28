@@ -17,16 +17,9 @@ Designed, built and tested in Cisco Packet Tracer.
 
 ## Video
 
-https://github.com/user-attachments/assets/39247f0b-f9b7-49a7-8eca-4fa0b9bb7345
-
-<details>
-<summary><b>النسخة العربية · Arabic version</b></summary>
-
 https://github.com/user-attachments/assets/bcb73eda-e7c2-43e0-8da6-404b6523af68
 
-</details>
-
-Full HD files: [English](media/niletrust-promo-en.mp4) · [Arabic](media/niletrust-promo-ar.mp4)
+The video is in Egyptian Arabic. [English version](media/niletrust-promo-en.mp4) · [Full HD Arabic file](media/niletrust-promo-ar.mp4)
 
 ## The problem
 
