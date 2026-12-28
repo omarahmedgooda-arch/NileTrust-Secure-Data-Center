@@ -17,7 +17,7 @@ Designed, built and tested in Cisco Packet Tracer.
 
 ## Video
 
-https://github.com/user-attachments/assets/bcb73eda-e7c2-43e0-8da6-404b6523af68
+https://github.com/user-attachments/assets/76d76e1b-5254-4ae4-b7b8-eca62f9901c8
 
 The video is in Egyptian Arabic. [English version](media/niletrust-promo-en.mp4) · [Full HD Arabic file](media/niletrust-promo-ar.mp4)
 
@@ -144,3 +144,7 @@ Built for **CET261 Advanced Computer Networks** at **Elsewedy University of Tech
 | Mahmoud Mustafa Gaballah | Monitoring and dashboards |
 
 Thanks to Eng. Manal Amr, Dr. Ayman Taha and Dr. Mariam Labib.
+
+## License
+
+**© 2026 the NileTrust team. All rights reserved.** You are welcome to view the project and run the lab privately to learn from it. Copying, republishing or submitting it as your own work is not allowed without written permission. See [LICENSE](LICENSE).
